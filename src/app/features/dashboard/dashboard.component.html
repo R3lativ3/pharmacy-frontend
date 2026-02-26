@@ -1,0 +1,72 @@
+<div class="dashboard-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">Pharmacy overview and key metrics</p>
+    </div>
+    <a mat-raised-button color="primary" routerLink="/drugs">
+      <mat-icon>medication</mat-icon>
+      View Inventory
+    </a>
+  </div>
+
+  <!-- Stat cards -->
+  <div class="stats-grid">
+    @for (stat of stats; track stat.label) {
+      <mat-card appearance="outlined" class="stat-card">
+        <mat-card-content class="stat-content">
+          <div class="stat-icon-wrap" [style.background]="stat.bg">
+            <mat-icon [style.color]="stat.color">{{ stat.icon }}</mat-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">{{ stat.value }}</span>
+            <span class="stat-label">{{ stat.label }}</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+
+  <!-- Quick actions -->
+  <div class="section-header">
+    <h2 class="section-title">Quick Actions</h2>
+  </div>
+  <div class="actions-grid">
+    <mat-card appearance="outlined" class="action-card">
+      <mat-card-content class="action-content">
+        <mat-icon class="action-icon" style="color: #00897b">add_circle_outline</mat-icon>
+        <div>
+          <p class="action-title">Add New Drug</p>
+          <p class="action-desc">Register a new pharmaceutical product</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card appearance="outlined" class="action-card">
+      <mat-card-content class="action-content">
+        <mat-icon class="action-icon" style="color: #1e88e5">search</mat-icon>
+        <div>
+          <p class="action-title">Search Inventory</p>
+          <p class="action-desc">Find drugs by name or manufacturer</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card appearance="outlined" class="action-card">
+      <mat-card-content class="action-content">
+        <mat-icon class="action-icon" style="color: #f9a825">warning_amber</mat-icon>
+        <div>
+          <p class="action-title">Low Stock Alerts</p>
+          <p class="action-desc">Review items needing restock</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card appearance="outlined" class="action-card">
+      <mat-card-content class="action-content">
+        <mat-icon class="action-icon" style="color: #8e24aa">download</mat-icon>
+        <div>
+          <p class="action-title">Export Report</p>
+          <p class="action-desc">Download inventory as CSV or PDF</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

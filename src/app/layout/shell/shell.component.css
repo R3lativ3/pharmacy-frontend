@@ -1,0 +1,129 @@
+.sidenav-container {
+  height: 100vh;
+}
+
+/* ---- SIDEBAR ---- */
+.sidenav {
+  width: 260px;
+  background: #ffffff;
+  border-right: 1px solid #e8ecef;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidenav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px 18px;
+}
+
+.logo-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #00897b, #004d40);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.logo-icon {
+  color: #ffffff;
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.app-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a2332;
+  letter-spacing: -0.3px;
+}
+
+.app-subtitle {
+  font-size: 0.65rem;
+  color: #90a4ae;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* ---- NAV LIST ---- */
+.nav-list {
+  padding-top: 8px;
+}
+
+.nav-item {
+  margin: 2px 8px;
+  border-radius: 8px;
+  color: #546e7a;
+  font-weight: 500;
+}
+
+.nav-item mat-icon {
+  color: #90a4ae;
+  transition: color 0.2s;
+}
+
+.active-link {
+  background-color: #e0f2f1 !important;
+  color: #00695c !important;
+}
+
+.active-link mat-icon {
+  color: #00897b !important;
+}
+
+.sidenav-bottom {
+  margin-top: auto;
+}
+
+/* ---- TOOLBAR ---- */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.toolbar-title {
+  margin-left: 8px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.theme-toggle {
+  margin-left: 4px;
+}
+
+.theme-icon {
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+
+.theme-toggle:hover .theme-icon {
+  transform: rotate(20deg);
+}
+
+.avatar-btn {
+  margin-left: 4px;
+}
+
+/* ---- CONTENT ---- */
+.content-area {
+  padding: 28px;
+  min-height: calc(100vh - 64px);
+}

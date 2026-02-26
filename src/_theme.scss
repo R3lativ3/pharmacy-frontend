@@ -1,0 +1,42 @@
+@use '@angular/material' as mat;
+
+// --- Light theme ---
+$light-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$cyan-palette,
+    tertiary: mat.$orange-palette,
+  ),
+  typography: (
+    brand-family: "'Inter', 'Roboto', sans-serif",
+    plain-family: "'Inter', 'Roboto', sans-serif",
+  ),
+  density: (
+    scale: 0,
+  ),
+));
+
+// --- Dark theme ---
+$dark-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$cyan-palette,
+    tertiary: mat.$orange-palette,
+  ),
+  typography: (
+    brand-family: "'Inter', 'Roboto', sans-serif",
+    plain-family: "'Inter', 'Roboto', sans-serif",
+  ),
+  density: (
+    scale: 0,
+  ),
+));
+
+html {
+  @include mat.core();
+  @include mat.all-component-themes($light-theme);
+
+  &.dark-mode {
+    @include mat.all-component-colors($dark-theme);
+  }
+}

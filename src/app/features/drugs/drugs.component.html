@@ -1,0 +1,86 @@
+<div class="drugs-page">
+
+  <!-- Page header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Drug Inventory</h1>
+      <p class="page-subtitle">Manage and monitor pharmaceutical stock</p>
+    </div>
+    <button mat-raised-button color="primary" class="add-btn">
+      <mat-icon>add</mat-icon>
+      Add Drug
+    </button>
+  </div>
+
+  <!-- Loading state -->
+  @if (loading) {
+    <div class="state-container">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p class="state-text">Loading inventory...</p>
+    </div>
+  }
+
+  <!-- Error state -->
+  @if (error) {
+    <mat-card appearance="outlined" class="error-card">
+      <mat-card-content class="error-content">
+        <mat-icon color="warn">error_outline</mat-icon>
+        <span>{{ error }}</span>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <!-- Drug grid -->
+  @if (!loading && !error) {
+    @if (drugs.length === 0) {
+      <div class="state-container">
+        <mat-icon class="empty-icon">inventory_2</mat-icon>
+        <p class="state-text">No drugs found in the inventory.</p>
+      </div>
+    } @else {
+      <div class="drugs-grid">
+        @for (drug of drugs; track drug.id) {
+          <mat-card appearance="outlined" class="drug-card">
+
+            <mat-card-header class="card-header">
+              <div class="header-left">
+                <mat-card-title class="drug-name">{{ drug.name }}</mat-card-title>
+                <mat-card-subtitle class="manufacturer">{{ drug.manufacturer }}</mat-card-subtitle>
+              </div>
+              <span class="price-badge">${{ drug.price.toFixed(2) }}</span>
+            </mat-card-header>
+
+            <mat-divider></mat-divider>
+
+            <mat-card-content class="card-body">
+              <p class="drug-description">{{ drug.description }}</p>
+
+              <div class="stock-row">
+                <mat-icon class="stock-icon">inventory_2</mat-icon>
+                <span class="stock-count">{{ drug.stock }} units</span>
+                <mat-chip-set>
+                  <mat-chip [class]="drug.stock < 50 ? 'chip-danger' : 'chip-success'">
+                    {{ drug.stock < 50 ? 'Low Stock' : 'In Stock' }}
+                  </mat-chip>
+                </mat-chip-set>
+              </div>
+            </mat-card-content>
+
+            <mat-card-actions align="end" class="card-actions">
+              <button mat-button color="primary">
+                <mat-icon>visibility</mat-icon>
+                View
+              </button>
+              <button mat-stroked-button color="primary">
+                <mat-icon>edit</mat-icon>
+                Edit
+              </button>
+            </mat-card-actions>
+
+          </mat-card>
+        }
+      </div>
+    }
+  }
+
+</div>
